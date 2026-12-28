@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Fiqih Dasar – Panduan Ibadah Mazhab Imam Asy-Syafi'i | Yayasan Darul Muttaqien Talang Pangeran</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, & Amiri (Arab) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-arab {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+            unicode-bidi: plaintext;
+            text-align: right;
+            line-height: 2.55;
+            letter-spacing: 0;
+            word-spacing: 0.08em;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            padding: 0.12em 0.08em 0.28em;
+        }
+        /* Ruang antarbaris dan pemisahan bacaan Arab agar harakat tidak bertumpuk */
+        .font-arab + .font-arab { margin-top: 0.55rem; }
+        .print-dalil .font-arab { line-height: 2.35; padding: 1mm 0; }
+
+        /* Styling Versi Cetak A4 Landscape 2 Kolom Padat */
+        .print-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 24px 12px 60px;
+        }
+        .book-page {
+            width: 277mm;
+            height: 190mm;
+            background: #ffffff;
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.16);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            page-break-after: always;
+            break-after: page;
+        }
+        .book-page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+        .print-flow-sheet {
+            width: 277mm;
+            background: #ffffff;
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.14);
+            border-radius: 6px;
+            padding: 8mm 10mm 10mm;
+            box-sizing: border-box;
+            column-count: 2;
+            column-gap: 9mm;
+            column-rule: 0.75pt solid #cbd5e1;
+            font-size: 8.6pt;
+            line-height: 1.34;
+            color: #1e293b;
+        }
+        .print-section-banner {
+            column-span: all;
+            background: linear-gradient(90deg, #064e3b, #059669);
+            color: #fef3c7;
+            padding: 3.5px 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 9.8pt;
+            margin: 8px 0 6px;
+            border-radius: 4px;
+            border-left: 4px solid #d97706;
+            break-after: avoid;
+        }
+        .print-bab-box {
+            margin-bottom: 9px;
+            padding-bottom: 6px;
+            border-bottom: 0.75pt dashed #cbd5e1;
+            font-size: 8.5pt;
+            line-height: 1.33;
+        }
+        .print-bab-title {
+            background: #ecfdf5;
+            border-left: 3.5px solid #059669;
+            color: #064e3b;
+            padding: 2.5px 8px;
+            border-radius: 3px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.4pt;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            break-after: avoid;
+        }
+        .print-dalil {
+            background: #fffbeb;
+            border-left: 3px solid #d97706;
+            padding: 3px 7px;
+            border-radius: 3px;
+            margin: 3.5px 0;
+            break-inside: avoid;
+        }
+        .print-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.6pt;
+            margin: 3px 0;
+            break-inside: avoid;
+        }
+        .print-mini-table th, .print-mini-table td {
+            border: 0.6pt solid #cbd5e1;
+            padding: 1.5px 4px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .print-mini-table th {
+            background: #064e3b;
+            color: #fcd34d;
+        }
+        .print-soal-item {
+            font-size: 8.1pt;
+            line-height: 1.28;
+            margin-bottom: 4px;
+            padding: 3px 5px;
+            background: #f8fafc;
+            border: 0.6pt solid #e2e8f0;
+            border-radius: 3px;
+            break-inside: avoid;
+        }
+        .print-kunci-box {
+            background: #fffbeb;
+            border: 1px solid #d97706;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 7.8pt;
+            margin-top: 6px;
+            break-inside: avoid;
+        }
+        .print-flow-footer-preview {
+            column-span: all;
+            margin-top: 10px;
+            padding-top: 5px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            font-size: 7.4pt;
+            color: #475569;
+        }
+        .cover-page {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #047857 100%);
+            color: white;
+            position: relative;
+        }
+        .cover-border {
+            position: absolute;
+            inset: 8mm;
+            border: 2.5px solid #fcd34d;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .cover-border-inner {
+            position: absolute;
+            inset: 10.5mm;
+            border: 1px solid rgba(252, 211, 77, 0.55);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        .piagam-page {
+            background: #fffbeb;
+            border: 10px solid #064e3b;
+            position: relative;
+        }
+        .piagam-inner {
+            position: absolute;
+            inset: 5mm;
+            border: 3px double #d97706;
+            border-radius: 8px;
+            padding: 8mm 14mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 8mm 10mm 12mm 10mm;
+            @bottom-left {
+                content: "Buku Fiqih Dasar (Mazhab Imam Asy-Syafi'i) | Yayasan Darul Muttaqien Talang Pangeran";
+                font-family: 'Inter', sans-serif;
+                font-size: 7.4pt;
+                color: #475569;
+                border-top: 0.5pt solid #cbd5e1;
+                padding-top: 2mm;
+                width: 100%;
+            }
+            @bottom-right {
+                content: "Halaman " counter(page);
+                font-family: 'Inter', sans-serif;
+                font-size: 7.4pt;
+                font-weight: 700;
+                color: #059669;
+                border-top: 0.5pt solid #cbd5e1;
+                padding-top: 2mm;
+            }
+        }
+        @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+        @page piagam { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print, #digital-mode { display: none !important; }
+            #print-mode { display: block !important; }
+            .print-wrapper { padding: 0 !important; gap: 0 !important; display: block !important; }
+            .book-page.cover-page {
+                page: cover;
+                width: 297mm !important; height: 210mm !important; margin: 0 !important;
+                box-shadow: none !important; border-radius: 0 !important;
+                page-break-after: always !important; break-after: page !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .book-page.piagam-page {
+                page: piagam;
+                width: 297mm !important; height: 210mm !important; margin: 0 !important;
+                box-shadow: none !important; border-radius: 0 !important;
+                page-break-before: always !important; break-before: page !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .print-flow-sheet {
+                width: 100% !important; padding: 0 !important; margin: 0 !important;
+                box-shadow: none !important; border-radius: 0 !important;
+                column-count: 2 !important; column-gap: 9mm !important; column-rule: 0.75pt solid #cbd5e1 !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .print-flow-footer-preview { display: none !important; }
+        }
+        @media screen and (max-width: 1100px) {
+            .print-wrapper { overflow-x: auto; align-items: flex-start; }
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOOLBAR ATAS -->
+    <header class="no-print sticky top-0 z-50 bg-emerald-950 text-white shadow-lg border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg leading-tight">Buku Fiqih Dasar</h1>
+                    <p class="text-[11px] sm:text-xs text-emerald-200">Mazhab Imam Asy-Syafi'i &bull; Yayasan Darul Muttaqien Talang Pangeran</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <div class="flex bg-emerald-900/80 p-1 rounded-xl border border-emerald-700">
+                    <button id="btn-mode-digital" onclick="switchAppMode('digital')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-emerald-950 shadow">
+                        <i class="fa-solid fa-tablet-screen-button mr-1"></i> Digital Interaktif
+                    </button>
+                    <button id="btn-mode-print" onclick="switchAppMode('print')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100 hover:bg-emerald-800">
+                        <i class="fa-solid fa-book-open mr-1"></i> Versi Cetak (A4)
+                    </button>
+                </div>
+                <button onclick="printBook()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak Buku (PDF)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODE 1: DIGITAL INTERAKTIF -->
+    <main id="digital-mode" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-700 text-white rounded-3xl p-5 mb-6 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-xs font-bold mb-2">SD Kelas 4–6 &bull; Mazhab Imam Asy-Syafi'i</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold">Panduan Ibadah Praktis: Thaharah, Wudhu & Shalat Lengkap</h2>
+                <p class="text-xs sm:text-sm text-emerald-100">Dilengkapi doa wudhu <em>Bidayatul Hidayah</em> Imam Al-Ghazali & bacaan shalat dari Takbiratul Ihram s.d. Salam.</p>
+            </div>
+            <div class="w-full md:w-64 bg-emerald-950/40 rounded-2xl p-3 border border-white/15">
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span>Progres Membaca</span>
+                    <span id="digital-progress-text">1 / 13</span>
+                </div>
+                <div class="w-full bg-emerald-950/60 rounded-full h-2.5 overflow-hidden">
+                    <div id="digital-progress-bar" class="bg-amber-400 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:hidden mb-4">
+            <label for="mobile-chapter-select" class="block text-xs font-bold text-slate-600 mb-1">Pilih Bab / Fitur:</label>
+            <select id="mobile-chapter-select" onchange="selectDigitalChapter(this.value)" class="w-full p-3 rounded-2xl border-2 border-emerald-200 bg-white font-semibold text-sm text-slate-800 shadow-sm"></select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto">
+                <h3 class="font-display font-bold text-emerald-950 mb-3 flex items-center gap-2 text-base">
+                    <i class="fa-solid fa-list text-amber-500"></i> Daftar Isi & Fitur
+                </h3>
+                <div id="sidebar-chapter-list" class="space-y-1"></div>
+            </aside>
+            <section class="lg:col-span-8 xl:col-span-9">
+                <div id="digital-content-area" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 min-h-[450px]"></div>
+                <div class="flex items-center justify-between mt-5 gap-3">
+                    <button id="btn-prev-bab" onclick="navigateChapter(-1)" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-emerald-50 text-slate-700 font-semibold text-sm shadow-sm flex items-center gap-2 disabled:opacity-40">
+                        <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <button id="btn-next-bab" onclick="navigateChapter(1)" class="px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-md flex items-center gap-2 disabled:opacity-40">
+                        Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- MODE 2: VERSI CETAK -->
+    <section id="print-mode" class="hidden">
+        <div class="no-print max-w-4xl mx-auto mt-4 px-4">
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-amber-950 text-sm">
+                <div>
+                    <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
+                    <strong>Petunjuk Cetak:</strong> Pilih kertas <strong>A4</strong>, orientasi <strong>Landscape</strong>, dan aktifkan <em>Background Graphics</em>.
+                </div>
+                <button onclick="printBook()" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow">
+                    <i class="fa-solid fa-print mr-1"></i> Cetak Sekarang
+                </button>
+            </div>
+        </div>
+        <div id="print-pages-container" class="print-wrapper"></div>
+    </section>
+
+    <script>
+        const bookInfo = {
+            shortTitle: "Buku Fiqih Dasar (Mazhab Imam Asy-Syafi'i)",
+            publisher: "Yayasan Darul Muttaqien Talang Pangeran",
+            location: "Talang Pangeran, Teluk Gelam, OKI",
+            year: "2026"
+        };
+
+        const babData = [
+            {
+                id: "bab1", num: 1, bagian: "Bagian 1: Pengantar Fiqih", title: "Mengenal Ilmu Fiqih & Imam Asy-Syafi'i",
+                ringkas: "Ilmu fiqih mempelajari hukum-hukum syariat Islam mengenai perbuatan hamba (seperti wudhu, shalat, puasa, dan zakat). Buku ini mengikuti Mazhab Imam Muhammad bin Idris Asy-Syafi'i rahimahullah.",
+                poin: [
+                    "<strong>Wajib (Fardhu):</strong> Dikerjakan berpahala, ditinggalkan berdosa.",
+                    "<strong>Sunnah (Mandub):</strong> Dikerjakan berpahala, ditinggalkan tidak berdosa.",
+                    "<strong>Haram:</strong> Ditinggalkan berpahala, dikerjakan berdosa.",
+                    "<strong>Makruh:</strong> Ditinggalkan berpahala, dikerjakan tidak berdosa.",
+                    "<strong>Mubah:</strong> Dikerjakan atau ditinggalkan sama-sama tidak berdosa."
+                ],
+                arab: "مَنْ يُرِدِ اللّٰهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّيْنِ",
+                latin: "Man yuridillāhu bihī khairan yufaqqihhu fid-dīn.",
+                arti: "Barang siapa dikehendaki kebaikan oleh Allah, niscaya Allah memahamkannya dalam urusan agama. (HR. Bukhari & Muslim)",
+                praktik: "Biasakan mengetahui hukum suatu perbuatan (wajib/sunnah/haram) sebelum melakukannya."
+            },
+            {
+                id: "bab2", num: 2, bagian: "Bagian 2: Thaharah (Bersuci)", title: "Macam-Macam Air untuk Bersuci",
+                ringkas: "Dalam Mazhab Syafi'i, air dibagi menjadi empat jenis untuk menentukan apakah sah dipakai berwudhu atau mandi wajib.",
+                tabel: {
+                    head: ["Jenis Air", "Hukum & Keterangan"],
+                    rows: [
+                        ["Air Muthlaq", "Suci dan menyucikan (air hujan, laut, sungai, sumur, mata air)."],
+                        ["Air Musyammas", "Suci menyucikan tapi makruh dipakai di badan (air yang dipanaskan matahari di wadah logam)."],
+                        ["Air Musta'mal", "Suci tapi tidak menyucikan (air < 2 qullah bekas wudhu/mandi wajib)."],
+                        ["Air Mutanajis", "Air yang terkena najis (berubah bau/rasa/warna atau < 2 qullah)."]
+                    ]
+                },
+                arab: "وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُوْرًا",
+                latin: "Wa anzalnā minas-samā’i mā’an ṭahūrā.",
+                arti: "Dan Kami turunkan dari langit air yang amat bersih lagi menyucikan. (QS. Al-Furqan: 48)",
+                praktik: "Ukuran minimal 2 qullah dalam Mazhab Syafi'i adalah sekitar 216 liter (bak ±60 x 60 x 60 cm)."
+            },
+            {
+                id: "bab3", num: 3, bagian: "Bagian 2: Thaharah (Bersuci)", title: "Macam-Macam Najis & Cara Menyucikannya",
+                ringkas: "Najis adalah kotoran yang menghalangi sahnya shalat. Najis wajib disucikan terlebih dahulu sebelum beribadah.",
+                tabel: {
+                    head: ["Jenis Najis", "Contoh", "Cara Menyucikan"],
+                    rows: [
+                        ["Mukhaffafah (Ringan)", "Air kencing bayi laki-laki < 2 tahun yang hanya minum ASI", "Cukup diperciki air suci secara merata."],
+                        ["Mutawassithah (Sedang)", "Darah, kotoran, bangkai, muntah", "Hilangkan wujud najis lalu basuh air suci sampai hilang warna, bau, dan rasa."],
+                        ["Mughallazhah (Berat)", "Air liur atau kotoran anjing & babi", "Basuh 7 kali dengan air suci, salah satunya dicampur tanah/debu suci."]
+                    ]
+                },
+                arab: "وَثِيَابَكَ فَطَهِّرْ",
+                latin: "Wa ṡiyābaka faṭahhir.",
+                arti: "Dan pakaianmu bersihkanlah. (QS. Al-Muddatstsir: 4)",
+                praktik: "Periksa kebersihan pakaian dan tempat shalat dari najis sebelum melaksanakan shalat."
+            },
+            {
+                id: "bab4", num: 4, bagian: "Bagian 2: Thaharah (Bersuci)", title: "Istinja', Mandi Wajib & Tayammum",
+                ringkas: "Istinja' membersihkan qubul/dubur setelah buang air. Mandi wajib menghilangkan hadas besar. Tayammum adalah pengganti wudhu menggunakan debu suci saat tidak ada air atau sakit.",
+                poin: [
+                    "<strong>Rukun Mandi Wajib (2):</strong> (1) Niat menghilangkan hadas besar di dalam hati, (2) Meratakan air ke seluruh tubuh dan rambut.",
+                    "<strong>Rukun Tayammum (4):</strong> Niat, mengusap wajah dengan debu suci, mengusap kedua tangan sampai siku, dan tertib."
+                ],
+                arab: "نَوَيْتُ الْغُسْلَ لِرَفْعِ الْحَدَثِ الْأَكْبَرِ فَرْضًا لِلّٰهِ تَعَالَى",
+                latin: "Nawaitul-ghusla liraf‘il-ḥadaṡil-akbari farḍan lillāhi ta‘ālā.",
+                arti: "Aku niat mandi untuk menghilangkan hadas besar fardhu karena Allah Ta'ala.",
+                praktik: "Tayammum hanya boleh dipakai untuk satu shalat fardhu dan beberapa shalat sunnah."
+            },
+            {
+                id: "bab5", num: 5, bagian: "Bagian 2: Thaharah (Bersuci)", title: "Wudhu Lengkap (Kitab Bidayatul Hidayah - Imam Al-Ghazali)",
+                ringkas: "Rukun (Fardhu) wudhu dalam Mazhab Syafi'i ada 6: Niat, membasuh wajah, membasuh kedua tangan sampai siku, mengusap sebagian kepala, membasuh kedua kaki sampai mata kaki, dan tertib. Berikut adab & doa per anggota wudhu menurut Kitab Bidayatul Hidayah karya Imam Al-Ghazali:",
+                arab: "نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى",
+                latin: "Nawaitul-wuḍū’a liraf‘il-ḥadaṡil-aṣghari farḍan lillāhi ta‘ālā.",
+                arti: "Aku niat berwudhu untuk menghilangkan hadas kecil fardhu karena Allah Ta'ala.",
+                bacaanList: [
+                    { label: "1. Membaca Ta'awudz & Basmalah sebelum wudhu", arab: "رَبِّ أَعُوْذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِيْنِ وَأَعُوْذُ بِكَ رَبِّ أَنْ يَحْضُرُوْنِ. بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", latin: "Rabbi a‘ūżu bika min hamazātisy-syayāṭīn wa a‘ūżu bika rabbi an yaḥḍurūn. Bismillāhir-raḥmānir-raḥīm.", arti: "Ya Tuhanku, aku berlindung kepada-Mu dari bisikan setan dan agar mereka tidak mendatangiku. Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang." },
+                    { label: "2. Membasuh Kedua Telapak Tangan (3x)", arab: "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْيُمْنَ وَالْبَرَكَةَ وَأَعُوْذُ بِكَ مِنَ الشُّؤْمِ وَالْهَلَكَةِ", latin: "Allāhumma innī as’alukal-yumna wal-barakata wa a‘ūżu bika minasy-syu’mi wal-halakah.", arti: "Ya Allah, aku memohon kebaikan dan keberkahan, serta berlindung dari kesialan dan kebinasaan." },
+                    { label: "3. Berkumur-kumur (3x)", arab: "اَللّٰهُمَّ أَعِنِّيْ عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", latin: "Allāhumma a‘innī ‘alā żikrika wa syukrika wa ḥusni ‘ibādatik.", arti: "Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan memperbaiki ibadahku kepada-Mu." },
+                    { label: "4. Menghirup Air ke Hidung / Istinsyaq (3x)", arab: "اَللّٰهُمَّ أَرِحْنِيْ رَائِحَةَ الْجَنَّةِ وَأَنْتَ عَنِّيْ رَاضٍ", latin: "Allāhumma ariḥnī rā’iḥatal-jannati wa anta ‘annī rāḍin.", arti: "Ya Allah, berilah aku ciuman aroma surga dalam keadaan Engkau meridhaiku." },
+                    { label: "5. Membasuh Wajah (3x, disertai niat di hati)", arab: "اَللّٰهُمَّ بَيِّضْ وَجْهِيْ بِنُوْرِكَ يَوْمَ تَبْيَضُّ وُجُوْهُ أَوْلِيَائِكَ وَلَا تُسَوِّدْ وَجْهِيْ بِظُلُمَاتِكَ يَوْمَ تَسْوَدُّ وُجُوْهُ أَعْدَائِكَ", latin: "Allāhumma bayyiḍ wajhī binūrika yauma tabyaḍḍu wujūhu auliyā’ika wa lā tusawwid wajhī biẓulumātika yauma taswaddu wujūhu a‘dā’ik.", arti: "Ya Allah, putihkanlah wajahku dengan cahaya-Mu pada hari wajah para kekasih-Mu bercahaya, dan janganlah Engkau hitamkan wajahku." },
+                    { label: "6. Membasuh Tangan Kanan sampai Siku (3x)", arab: "اَللّٰهُمَّ أَعْطِنِيْ كِتَابِيْ بِيَمِيْنِيْ وَحَاسِبْنِيْ حِسَابًا يَسِيْرًا", latin: "Allāhumma a‘ṭinī kitābī biyamīnī wa ḥāsibnī ḥisāban yasīrā.", arti: "Ya Allah, berikanlah kitab catatan amalku melalui tangan kananku dan hisablah aku dengan hisab yang mudah." },
+                    { label: "7. Membasuh Tangan Kiri sampai Siku (3x)", arab: "اَللّٰهُمَّ لَا تُعْطِنِيْ كِتَابِيْ بِشِمَالِيْ وَلَا مِنْ وَرَاءِ ظَهْرِيْ", latin: "Allāhumma lā tu‘ṭinī kitābī bisyimālī wa lā min warā’i ẓahrī.", arti: "Ya Allah, janganlah Engkau berikan kitab amalku dari tangan kiriku ataupun dari belakang punggungku." },
+                    { label: "8. Mengusap Sebagian/Seluruh Kepala (3x)", arab: "اَللّٰهُمَّ غَشِّنِيْ بِرَحْمَتِكَ وَأَنْزِلْ عَلَيَّ مِنْ بَرَكَاتِكَ", latin: "Allāhumma ghasysyinī biraḥmatika wa anzil ‘alayya min barakātik.", arti: "Ya Allah, selimutilah aku dengan rahmat-Mu dan turunkanlah keberkahan-Mu kepadaku." },
+                    { label: "9. Mengusap Kedua Telinga (3x)", arab: "اَللّٰهُمَّ اجْعَلْنِيْ مِنَ الَّذِيْنَ يَسْتَمِعُوْنَ الْقَوْلَ فَيَتَّبِعُوْنَ أَحْسَنَهُ", latin: "Allāhummaj‘alnī minallażīna yastami‘ūnal-qaula fayattabi‘ūna aḥsanah.", arti: "Ya Allah, jadikanlah aku termasuk orang-orang yang mendengarkan perkataan lalu mengikuti yang paling baik." },
+                    { label: "10. Membasuh Kaki Kanan & Kiri sampai Mata Kaki (3x)", arab: "اَللّٰهُمَّ ثَبِّتْ قَدَمَيَّ عَلَى الصِّرَاطِ الْمُسْتَقِيْمِ مَعَ أَقْدَامِ عِبَادِكَ الصَّالِحِيْنَ", latin: "Allāhumma ṡabbit qadamayya ‘alaṣ-ṣirāṭil-mustaqīmi ma‘a aqdāmi ‘ibādikaṣ-ṣāliḥīn.", arti: "Ya Allah, teguhkanlah kedua kakiku di atas jembatan shirath bersama kaki hamba-hamba-Mu yang shalih." },
+                    { label: "11. Doa Sesudah Wudhu (menghadap kiblat)", arab: "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ. اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ", latin: "Asyhadu an lā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan ‘abduhū wa rasūluh. Allāhummaj‘alnī minat-tawwābīna waj‘alnī minal-mutaṭahhirīn.", arti: "Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa, dan Muhammad adalah hamba serta utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertaubat dan bersuci." }
+                ],
+                praktik: "Jangan membuang-buang air saat berwudhu dan hindari memercikkan air ke wajah."
+            },
+            {
+                id: "bab6", num: 6, bagian: "Bagian 2: Thaharah (Bersuci)", title: "Hal-Hal yang Membatalkan Wudhu",
+                ringkas: "Dalam Mazhab Imam Asy-Syafi'i, terdapat 4 hal utama yang membatalkan wudhu:",
+                poin: [
+                    "Keluarnya sesuatu dari qubul (depan) atau dubur (belakang), kecuali air mani.",
+                    "Hilangnya akal (tidur pulas tidak menetapkan pantat, pingsan, gila, atau mabuk).",
+                    "Bersentuhan kulit laki-laki dan perempuan dewasa bukan mahram tanpa penghalang.",
+                    "Menyentuh kemaluan manusia atau dubur dengan telapak tangan bagian dalam tanpa penghalang."
+                ],
+                arab: "أَوْ لَامَسْتُمُ النِّسَاءَ فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا",
+                latin: "Au lāmastumun-nisā’a falam tajidū mā’an fatayammamū ṣa‘īdan ṭayyibā.",
+                arti: "Atau kamu telah menyentuh perempuan, lalu kamu tidak memperoleh air, maka bertayammumlah dengan tanah yang suci. (QS. An-Nisa: 43)",
+                praktik: "Jika ragu apakah wudhu sudah batal atau belum, tetap berpegang pada keyakinan asal."
+            },
+            {
+                id: "bab7", num: 7, bagian: "Bagian 3: Shalat Fardhu", title: "Syarat Wajib & Syarat Sah Shalat",
+                ringkas: "Sebelum shalat, seorang muslim harus memenuhi syarat wajib (Islam, baligh, berakal) dan syarat sah shalat.",
+                poin: [
+                    "Suci dari hadas kecil dan hadas besar (sudah wudhu/mandi wajib).",
+                    "Suci badan, pakaian, dan tempat shalat dari najis.",
+                    "Menutup aurat (laki-laki: pusar s.d. lutut; perempuan: seluruh tubuh kecuali wajah & telapak tangan).",
+                    "Telah masuk waktu shalat dan menghadap kiblat (Ka'bah di Makkah)."
+                ],
+                arab: "إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِيْنَ كِتَابًا مَوْقُوْتًا",
+                latin: "Innaṣ-ṣalāta kānat ‘alal-mu’minīna kitābam mauqūtā.",
+                arti: "Sesungguhnya shalat itu adalah fardhu yang ditentukan waktunya atas orang-orang beriman. (QS. An-Nisa: 103)",
+                praktik: "Biasakan shalat di awal waktu setiap kali adzan berkumandang."
+            },
+            {
+                id: "bab8", num: 8, bagian: "Bagian 3: Shalat Fardhu", title: "13 Rukun Shalat (Mazhab Syafi'i)",
+                ringkas: "Rukun shalat adalah bagian pokok shalat yang wajib dikerjakan. Jika salah satunya ditinggalkan dengan sengaja, shalat tidak sah.",
+                poin: [
+                    "1. Niat (di dalam hati) &bull; 2. Berdiri bagi yang mampu &bull; 3. Takbiratul Ihram &bull; 4. Membaca Surah Al-Fatihah.",
+                    "5. Ruku' dengan tuma'ninah &bull; 6. I'tidal dengan tuma'ninah &bull; 7. Sujud dua kali dengan tuma'ninah.",
+                    "8. Duduk di antara dua sujud dengan tuma'ninah &bull; 9. Duduk akhir &bull; 10. Tasyahud akhir.",
+                    "11. Shalawat atas Nabi pada tasyahud akhir &bull; 12. Salam pertama &bull; 13. Tertib (berurutan)."
+                ],
+                arab: "صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي",
+                latin: "Ṣallū kamā ra’aitumūnī uṣallī.",
+                arti: "Shalatlah kalian sebagaimana kalian melihat aku shalat. (HR. Bukhari)",
+                praktik: "Jaga tuma'ninah (berhenti sejenak dengan tenang) dalam setiap gerakan rukun."
+            },
+            {
+                id: "bab9", num: 9, bagian: "Bagian 3: Shalat Fardhu", title: "Bacaan Shalat Lengkap (Takbiratul Ihram s.d. Salam)",
+                ringkas: "Berikut urutan lengkap bacaan shalat fardhu menurut Mazhab Imam Asy-Syafi'i mulai dari Niat 5 waktu, Takbiratul Ihram, hingga Salam:",
+                arab: "اَللّٰهُ أَكْبَرُ",
+                latin: "Allāhu Akbar.",
+                arti: "Allah Maha Besar.",
+                bacaanList: [
+                    {
+                        label: "1. Lafadz Niat Shalat Fardhu 5 Waktu (diucapkan pelan, niat di hati saat takbir)",
+                        arab: "أُصَلِّيْ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ / الظُّهْرِ أَرْبَعَ رَكَعَاتٍ / الْعَصْرِ أَرْبَعَ رَكَعَاتٍ / الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ / الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى",
+                        latin: "Subuh: Uṣallī farḍaṣ-ṣubḥi rak‘ataini mustaqbilal-qiblati adā’an lillāhi ta‘ālā.\nZuhur: Uṣallī farḍaẓ-ẓuhri arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.\nAsar: Uṣallī farḍal-‘aṣri arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.\nMaghrib: Uṣallī farḍal-maghribi ṡalāṡa raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.\nIsya: Uṣallī farḍal-‘isyā’i arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+                        arti: "Aku niat shalat fardhu (Subuh/Zuhur/Asar/Maghrib/Isya) menghadap kiblat karena Allah Ta'ala."
+                    },
+                    {
+                        label: "2. Takbiratul Ihram (mengangkat kedua tangan sejajar telinga/bahu)",
+                        arab: "اَللّٰهُ أَكْبَرُ",
+                        latin: "Allāhu Akbar.",
+                        arti: "Allah Maha Besar."
+                    },
+                    {
+                        label: "3. Doa Iftitah (Allāhu akbaru kabīrā)",
+                        arab: "اللّٰهُ أَكْبَرُ كَبِيْرًا، وَالْحَمْدُ لِلّٰهِ كَثِيْرًا، وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا. إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيْفًا مُّسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِيْنَ. إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهُ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ.",
+                        latin: "Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kaṡīrā, wa subḥānallāhi bukratan wa aṣīlā. Innī wajjahtu wajhiya lilladzī faṭaras-samāwāti wal-arḍa ḥanīfan musliman wa mā ana minal-musyrikīn. Inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-‘ālamīn, lā syarīka lahū wa bidzālika umirtu wa ana minal-muslimīn.",
+                        arti: "Allah Maha Besar dengan sebesar-besarnya. Segala puji bagi Allah dengan pujian yang banyak. Maha Suci Allah pada waktu pagi dan petang. Sesungguhnya aku menghadapkan wajahku kepada Allah yang menciptakan langit dan bumi dengan lurus dan berserah diri, dan aku bukanlah termasuk orang-orang musyrik. Sesungguhnya shalatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah, Tuhan seluruh alam. Tiada sekutu bagi-Nya; demikianlah aku diperintahkan dan aku termasuk orang-orang muslim."
+                    },
+                    {
+                        label: "4. Surah Al-Fatihah Lengkap (Ayat 1–7 + Amin)",
+                        arab: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ (١) اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ (٢) الرَّحْمٰنِ الرَّحِيْمِ (٣) مٰلِكِ يَوْمِ الدِّيْنِ (٤) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ (٥) اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ (٦) صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ (٧) آمِيْنَ",
+                        latin: "Bismillāhir-raḥmānir-raḥīm (1). Al-ḥamdu lillāhi rabbil-‘ālamīn (2). Ar-raḥmānir-raḥīm (3). Māliki yaumid-dīn (4). Iyyāka na‘budu wa iyyāka nasta‘īn (5). Ihdinaṣ-ṣirāṭal-mustaqīm (6). Ṣirāṭallażīna an‘amta ‘alaihim ghairil-maghḍūbi ‘alaihim wa laḍ-ḍāllīn (7). Āmīn.",
+                        arti: "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang (1). Segala puji bagi Allah, Tuhan seluruh alam (2). Yang Maha Pengasih lagi Maha Penyayang (3). Pemilik hari pembalasan (4). Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan (5). Tunjukilah kami jalan yang lurus (6). (Yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat (7). Kabulkanlah doa kami."
+                    },
+                    {
+                        label: "5. Contoh Surah Pendek (Surah Al-Ikhlas)",
+                        arab: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ هُوَ اللّٰهُ أَحَدٌ (١) اَللّٰهُ الصَّمَدُ (٢) لَمْ يَلِدْ وَلَمْ يُوْلَدْ (٣) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (٤)",
+                        latin: "Bismillāhir-raḥmānir-raḥīm. Qul huwallāhu aḥad (1). Allāhuṣ-ṣamad (2). Lam yalid wa lam yūlad (3). Wa lam yakul lahū kufuwan aḥad (4).",
+                        arti: "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa (1). Allah tempat meminta segala sesuatu (2). (Allah) tidak beranak dan tidak pula diperanakkan (3). Dan tidak ada sesuatu yang setara dengan Dia (4)."
+                    },
+                    {
+                        label: "6. Bacaan Ruku' (dibaca 3x dengan tuma'ninah)",
+                        arab: "سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ",
+                        latin: "Subḥāna rabbiyal-‘aẓīmi wa biḥamdih (3x).",
+                        arti: "Maha Suci Tuhanku Yang Maha Agung dan dengan memuji-Nya."
+                    },
+                    {
+                        label: "7. Bacaan I'tidal (bangun dari ruku')",
+                        arab: "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ. رَبَّنَا لَكَ الْحَمْدُ مِلْءُ السَّمَاوَاتِ وَمِلْءُ الْأَرْضِ وَمِلْءُ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ",
+                        latin: "Sami‘allāhu liman ḥamidah. Rabbanā lakal-ḥamdu mil’us-samāwāti wa mil’ul-arḍi wa mil’u mā syi’ta min syai’im ba‘du.",
+                        arti: "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji sepenuh langit dan bumi, dan sepenuh apa saja yang Engkau kehendaki sesudah itu."
+                    },
+                    {
+                        label: "8. Doa Qunut Subuh (Sunnah Ab'adh pada rakaat kedua)",
+                        arab: "اَللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ، وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، وَأَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ",
+                        latin: "Allāhummahdinī fīman hadait, wa ‘āfinī fīman ‘āfait, wa tawallanī fīman tawallait, wa bārik lī fīmā a‘ṭait, wa qinī syarra mā qaḍait, fa’innaka taqḍī wa lā yuqḍā ‘alaik, wa innahū lā yażillu man wālait, wa lā ya‘izzu man ‘ādait, tabārakta rabbanā wa ta‘ālait, fa lakal-ḥamdu ‘alā mā qaḍait, wa astaghfiruka wa atūbu ilaik, wa ṣallallāhu ‘alā sayyidinā Muḥammadin nabiyyil-ummiyyi wa ‘alā ālihī wa ṣaḥbihī wa sallam.",
+                        arti: "Ya Allah, berilah aku petunjuk sebagaimana orang-orang yang telah Engkau beri petunjuk, berilah aku kesehatan sebagaimana orang-orang yang telah Engkau beri kesehatan, pimpinlah aku sebagaimana orang-orang yang telah Engkau pimpin, berkahilah segala yang telah Engkau berikan kepadaku, dan lindungilah aku dari keburukan yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau pimpin dan tidak akan mulia orang yang Engkau musuhi. Maha Suci dan Maha Tinggi Engkau wahai Tuhan kami. Segala puji bagi-Mu atas segala yang Engkau tetapkan. Aku memohon ampun dan bertaubat kepada-Mu. Semoga shalawat dan salam tercurah kepada Nabi Muhammad yang ummi, keluarga, dan para sahabatnya."
+                    },
+                    {
+                        label: "9. Bacaan Sujud (dibaca 3x dengan tuma'ninah)",
+                        arab: "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ",
+                        latin: "Subḥāna rabbiyal-a‘lā wa biḥamdih (3x).",
+                        arti: "Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya."
+                    },
+                    {
+                        label: "10. Bacaan Duduk di Antara Dua Sujud",
+                        arab: "رَبِّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاجْبُرْنِيْ وَارْفَعْنِيْ وَارْزُقْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَاعْفُ عَنِّيْ",
+                        latin: "Rabbighfirlī warḥamnī wajburnī warfa‘nī warzuqnī wahdinī wa ‘āfinī wa‘fu ‘annī.",
+                        arti: "Ya Tuhanku, ampunilah aku, rahmatilah aku, cukupkanlah kekuranganku, angkatlah derajatku, berilah aku rezeki, berilah aku petunjuk, berilah aku kesehatan, dan maafkanlah aku."
+                    },
+                    {
+                        label: "11. Bacaan Tasyahud Awal (sampai shalawat kepada Nabi)",
+                        arab: "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ. اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ. اَلسَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِيْنَ. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ. اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ",
+                        latin: "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh. As-salāmu ‘alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh. As-salāmu ‘alainā wa ‘alā ‘ibādillāhiṣ-ṣāliḥīn. Asyhadu an lā ilāha illallāh, wa asyhadu anna Muḥammadar rasūlullāh. Allāhumma ṣalli ‘alā sayyidinā Muḥammad.",
+                        arti: "Segala penghormatan, keberkahan, shalawat, dan kebaikan hanyalah milik Allah. Semoga keselamatan, rahmat Allah, dan keberkahan-Nya tercurah kepadamu wahai Nabi. Semoga keselamatan tercurah kepada kami dan kepada hamba-hamba Allah yang shalih. Aku bersaksi tiada Tuhan selain Allah, dan aku bersaksi Muhammad adalah utusan Allah. Ya Allah, limpahkanlah shalawat kepada junjungan kami Nabi Muhammad."
+                    },
+                    {
+                        label: "12. Bacaan Tasyahud Akhir & Shalawat Ibrahimiyah",
+                        arab: "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ. اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ. اَلسَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِيْنَ. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ. اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيْمَ، وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                        latin: "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh. As-salāmu ‘alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh. As-salāmu ‘alainā wa ‘alā ‘ibādillāhiṣ-ṣāliḥīn. Asyhadu an lā ilāha illallāh, wa asyhadu anna Muḥammadar rasūlullāh. Allāhumma ṣalli ‘alā sayyidinā Muḥammad wa ‘alā āli sayyidinā Muḥammad, kamā ṣallaita ‘alā sayyidinā Ibrāhīm wa ‘alā āli sayyidinā Ibrāhīm, wa bārik ‘alā sayyidinā Muḥammad wa ‘alā āli sayyidinā Muḥammad, kamā bārakta ‘alā sayyidinā Ibrāhīm wa ‘alā āli sayyidinā Ibrāhīm, fil-‘ālamīna innaka ḥamīdum majīd.",
+                        arti: "Segala penghormatan, keberkahan, shalawat, dan kebaikan hanyalah milik Allah. Semoga keselamatan, rahmat Allah, dan keberkahan-Nya tercurah kepadamu wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang shalih. Aku bersaksi tiada Tuhan selain Allah, dan aku bersaksi Muhammad utusan Allah. Ya Allah, limpahkanlah shalawat kepada junjungan kami Nabi Muhammad dan keluarganya, sebagaimana Engkau limpahkan shalawat kepada Nabi Ibrahim dan keluarganya. Dan berkahilah Nabi Muhammad dan keluarganya, sebagaimana Engkau berkahi Nabi Ibrahim dan keluarganya. Di seluruh alam, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+                    },
+                    {
+                        label: "13. Doa Sebelum Salam",
+                        arab: "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ",
+                        latin: "Allāhumma innī a‘ūżu bika min ‘ażābil-qabri wa min ‘ażābin-nāri wa min fitnatil-maḥyā wal-mamāti wa min fitnatil-masīḥid-dajjāl.",
+                        arti: "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari siksa kubur, dari siksa api neraka, dari fitnah kehidupan dan kematian, serta dari fitnah Al-Masih Dajjal."
+                    },
+                    {
+                        label: "14. Salam (menoleh ke kanan lalu ke kiri)",
+                        arab: "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ",
+                        latin: "As-salāmu ‘alaikum wa raḥmatullāhi wa barakātuh.",
+                        arti: "Semoga keselamatan, rahmat Allah, dan keberkahan-Nya tercurah kepada kalian."
+                    }
+                ],
+                praktik: "Tuma'ninah artinya berhenti sejenak (tenang) dalam setiap gerakan rukun shalat—minimal seukuran membaca Subḥānallāh."
+            }
+        ];
+
+        // Data Kartu Balik 3D (Flashcards)
+        const flashcardData = [
+            { cat: "Wudhu", arab: "اَلنِّيَّةُ", latin: "Niat Wudhu", arti: "Dilakukan di dalam hati bersamaan saat membasuh wajah" },
+            { cat: "Wudhu", arab: "اَلتَّرْتِيْبُ", latin: "Tertib", arti: "Berurutan sesuai aturan fardhu wudhu" },
+            { cat: "Najis", arab: "مُخَفَّفَةٌ", latin: "Najis Mukhaffafah", arti: "Najis ringan, cukup diperciki air suci" },
+            { cat: "Najis", arab: "مُغَلَّظَةٌ", latin: "Najis Mughallazhah", arti: "Najis berat, dibasuh 7x (1x dengan tanah)" },
+            { cat: "Shalat", arab: "طُمَأْنِيْنَةٌ", latin: "Tuma'ninah", arti: "Tenang sejenak dalam ruku', i'tidal, sujud & duduk" },
+            { cat: "Shalat", arab: "تَكْبِيْرَةُ الْإِحْرَامِ", latin: "Takbiratul Ihram", arti: "Membuka shalat dengan ucapan Allāhu Akbar" },
+            { cat: "Shalat", arab: "قُنُوْتُ الصُّبْحِ", latin: "Qunut Subuh", arti: "Sunnah ab'adh pada i'tidal rakaat kedua shalat Subuh" },
+            { cat: "Shalat", arab: "اَلتَّشَهُّدُ الْأَخِيْرُ", latin: "Tasyahud Akhir", arti: "Rukun qauli beserta Shalawat Ibrahimiyah sebelum salam" }
+        ];
+
+        // 20 Soal Evaluasi Akhir Fiqih Dasar
+        const quizQuestions = [
+            { q: "Nama asli Imam Asy-Syafi'i adalah ...", opts: ["Muhammad bin Idris", "Malik bin Anas", "Ahmad bin Hanbal"], ans: 0, exp: "Imam Asy-Syafi'i bernama lengkap Muhammad bin Idris Asy-Syafi'i." },
+            { q: "Perbuatan yang jika dikerjakan mendapat pahala dan jika ditinggalkan tidak berdosa disebut hukum ...", opts: ["Wajib", "Sunnah", "Mubah"], ans: 1, exp: "Sunnah (mandub) berpahala jika dikerjakan." },
+            { q: "Air sedikit (< 2 qullah) yang sudah digunakan untuk wudhu disebut ...", opts: ["Air Muthlaq", "Air Musta'mal", "Air Mutanajis"], ans: 1, exp: "Air musta'mal suci tetapi tidak menyucikan." },
+            { q: "Ukuran minimal air 2 qullah dalam Mazhab Syafi'i adalah sekitar ...", opts: ["100 liter", "216 liter", "500 liter"], ans: 1, exp: "2 qullah sekitar 216 liter (bak ±60×60×60 cm)." },
+            { q: "Cara menyucikan najis mughallazhah (anjing/babi) adalah ...", opts: ["Diperciki air", "Disiram sekali", "Dibasuh 7x, salah satunya dengan tanah"], ans: 2, exp: "Najis berat dibasuh 7 kali dengan air suci dan tanah." },
+            { q: "Jumlah rukun (fardhu) wudhu dalam Mazhab Imam Asy-Syafi'i adalah ...", opts: ["4 rukun", "6 rukun", "8 rukun"], ans: 1, exp: "Niat, wajah, tangan sampai siku, mengusap sebagian kepala, kaki sampai mata kaki, tertib." },
+            { q: "Doa 'Allāhumma a‘innī ‘alā żikrika wa syukrika wa ḥusni ‘ibādatik' dalam Bidayatul Hidayah dibaca saat ...", opts: ["Berkumur", "Membasuh wajah", "Membasuh kaki"], ans: 0, exp: "Dibaca ketika berkumur 3x saat berwudhu." },
+            { q: "Doa 'Allāhumma a‘ṭinī kitābī biyamīnī...' dibaca ketika membasuh ...", opts: ["Tangan kanan", "Tangan kiri", "Kepala"], ans: 0, exp: "Memohon agar kitab catatan amal diterima dengan tangan kanan." },
+            { q: "Salah satu hal yang membatalkan wudhu menurut Mazhab Syafi'i adalah ...", opts: ["Makan nasi", "Bersentuhan kulit laki-laki & perempuan bukan mahram", "Berbicara"], ans: 1, exp: "Sentuhan kulit tanpa penghalang membatalkan wudhu." },
+            { q: "Bersuci pengganti wudhu menggunakan debu suci disebut ...", opts: ["Istinja'", "Tayammum", "Ghusl"], ans: 1, exp: "Tayammum dilakukan saat tidak ada air atau sakit." },
+            { q: "Rukun mandi wajib dalam Mazhab Syafi'i ada ...", opts: ["2 rukun", "4 rukun", "6 rukun"], ans: 0, exp: "Niat dan meratakan air ke seluruh tubuh." },
+            { q: "Batas aurat perempuan dalam shalat adalah ...", opts: ["Seluruh tubuh kecuali wajah dan telapak tangan", "Pusar sampai lutut", "Kepala saja"], ans: 0, exp: "Wajah dan telapak tangan boleh terlihat saat shalat." },
+            { q: "Jumlah rukun shalat dalam Mazhab Imam Asy-Syafi'i adalah ...", opts: ["10 rukun", "13 rukun", "15 rukun"], ans: 1, exp: "Terdiri dari rukun qalbi, qauli, dan fi'li." },
+            { q: "Bacaan 'Allāhu akbar kabīrā wal-ḥamdu lillāhi kaṡīrā...' adalah bagian dari ...", opts: ["Doa Iftitah", "Tasyahud Awal", "Doa Qunut"], ans: 0, exp: "Doa Iftitah dibaca setelah Takbiratul Ihram." },
+            { q: "Bacaan ruku' dalam shalat adalah ...", opts: ["Subḥāna rabbiyal-a‘lā wa biḥamdih", "Subḥāna rabbiyal-‘aẓīmi wa biḥamdih", "Rabbighfirlī warḥamnī"], ans: 1, exp: "Subhana rabbiyal 'adzimi wa bihamdih dibaca 3x saat ruku'." },
+            { q: "Doa Qunut pada shalat Subuh menurut Mazhab Syafi'i dibaca saat ...", opts: ["I'tidal rakaat kedua", "Sujud terakhir", "Sebelum Takbir"], ans: 0, exp: "Qunut Subuh termasuk sunnah ab'adh pada i'tidal rakaat kedua." },
+            { q: "Bacaan 'Rabbighfirlī warḥamnī wajburnī...' dibaca ketika ...", opts: ["I'tidal", "Duduk di antara dua sujud", "Tasyahud Akhir"], ans: 1, exp: "Dibaca saat duduk iftirasy di antara dua sujud." },
+            { q: "Shalawat Ibrahimiyah dibaca secara sempurna pada saat ...", opts: ["Tasyahud Akhir", "Doa Iftitah", "Ruku'"], ans: 0, exp: "Termasuk rukun qauli pada Tasyahud Akhir." },
+            { q: "Berhenti sejenak dengan tenang saat ruku', i'tidal, dan sujud disebut ...", opts: ["Tertib", "Tuma'ninah", "Istinja'"], ans: 1, exp: "Tuma'ninah adalah rukun shalat yang wajib dijaga." },
+            { q: "Shalat diakhiri dengan ucapan salam yang wajib yaitu ...", opts: ["As-salāmu ‘alaikum wa raḥmatullāh (ke kanan)", "Āmīn", "Allāhu Akbar"], ans: 0, exp: "Salam pertama adalah rukun, salam kedua sunnah." }
+        ];
+
+        /* =========================================================
+           LOGIKA APLIKASI: MODE DIGITAL & MODE CETAK
+           ========================================================= */
+        let currentChapterId = 'bab5';
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let quizSubmitted = false;
+
+        const menuItems = [
+            { id: 'cover', title: 'Sampul & Pengantar', icon: 'fa-home' },
+            ...babData.map(b => ({ id: b.id, title: 'Bab ' + b.num + ': ' + b.title, icon: 'fa-book-open' })),
+            { id: 'flashcard', title: 'Kartu Balik 3D (Flashcard)', icon: 'fa-clone' },
+            { id: 'kuis', title: 'Kuis Interaktif (20 Soal)', icon: 'fa-circle-question' },
+            { id: 'piagam', title: 'Piagam Digital', icon: 'fa-award' }
+        ];
+
+        function switchAppMode(mode) {
+            const digitalMode = document.getElementById('digital-mode');
+            const printMode = document.getElementById('print-mode');
+            const btnDigital = document.getElementById('btn-mode-digital');
+            const btnPrint = document.getElementById('btn-mode-print');
+            if (mode === 'digital') {
+                digitalMode.classList.remove('hidden');
+                printMode.classList.add('hidden');
+                btnDigital.classList.add('bg-amber-500', 'text-emerald-950', 'shadow');
+                btnDigital.classList.remove('text-emerald-100', 'hover:bg-emerald-800');
+                btnPrint.classList.remove('bg-amber-500', 'text-emerald-950', 'shadow');
+                btnPrint.classList.add('text-emerald-100', 'hover:bg-emerald-800');
+            } else {
+                digitalMode.classList.add('hidden');
+                printMode.classList.remove('hidden');
+                btnPrint.classList.add('bg-amber-500', 'text-emerald-950', 'shadow');
+                btnPrint.classList.remove('text-emerald-100', 'hover:bg-emerald-800');
+                btnDigital.classList.remove('bg-amber-500', 'text-emerald-950', 'shadow');
+                btnDigital.classList.add('text-emerald-100', 'hover:bg-emerald-800');
+                renderPrintPages();
+            }
+        }
+
+        function printBook() {
+            switchAppMode('print');
+            setTimeout(() => { window.print(); }, 250);
+        }
+
+        function buildSidebarAndMobile() {
+            const sidebar = document.getElementById('sidebar-chapter-list');
+            const mobileSel = document.getElementById('mobile-chapter-select');
+            sidebar.innerHTML = menuItems.map(item => `
+                <button onclick="selectDigitalChapter('${item.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${currentChapterId === item.id ? 'bg-emerald-700 text-white shadow' : 'text-slate-700 hover:bg-emerald-50'}">
+                    <i class="fa-solid ${item.icon} w-4 text-center ${currentChapterId === item.id ? 'text-amber-300' : 'text-emerald-600'}"></i>
+                    <span class="truncate">${item.title}</span>
+                </button>
+            `).join('');
+            mobileSel.innerHTML = menuItems.map(item => `
+                <option value="${item.id}" ${currentChapterId === item.id ? 'selected' : ''}>${item.title}</option>
+            `).join('');
+        }
+
+        function selectDigitalChapter(id) {
+            currentChapterId = id;
+            buildSidebarAndMobile();
+            renderDigitalContent();
+            const idx = menuItems.findIndex(m => m.id === id);
+            const pct = Math.round(((idx + 1) / menuItems.length) * 100);
+            document.getElementById('digital-progress-text').textContent = (idx + 1) + ' / ' + menuItems.length;
+            document.getElementById('digital-progress-bar').style.width = pct + '%';
+            document.getElementById('btn-prev-bab').disabled = idx === 0;
+            document.getElementById('btn-next-bab').disabled = idx === menuItems.length - 1;
+        }
+
+        function navigateChapter(dir) {
+            const idx = menuItems.findIndex(m => m.id === currentChapterId);
+            const next = idx + dir;
+            if (next >= 0 && next < menuItems.length) selectDigitalChapter(menuItems[next].id);
+        }
+
+        function renderDigitalContent() {
+            const area = document.getElementById('digital-content-area');
+            if (currentChapterId === 'cover') {
+                area.innerHTML = `
+                    <div class="text-center py-8 px-4">
+                        <div class="font-arab text-3xl sm:text-4xl text-emerald-800 mb-3">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                        <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3">Seri Pendidikan Diniyah • SD Kelas 4–6</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 mb-2">${bookInfo.shortTitle}</h2>
+                        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-6">Panduan ibadah praktis sehari-hari meliputi Thaharah, Wudhu lengkap sesuai Kitab <em>Bidayatul Hidayah</em> karya Imam Al-Ghazali, serta bacaan Shalat sempurna dari Takbiratul Ihram sampai Salam menurut Mazhab Imam Asy-Syafi'i.</p>
+                        <div class="inline-flex flex-col items-center bg-emerald-50 border border-emerald-200 rounded-2xl px-6 py-4 text-sm text-emerald-900">
+                            <span class="font-bold">${bookInfo.publisher}</span>
+                            <span class="text-xs text-emerald-700">${bookInfo.location} • ${bookInfo.year}</span>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            if (currentChapterId === 'flashcard') {
+                area.innerHTML = `
+                    <h2 class="text-2xl font-extrabold text-emerald-950 mb-2"><i class="fa-solid fa-clone text-amber-500 mr-2"></i>Kartu Balik 3D (Flashcard)</h2>
+                    <p class="text-sm text-slate-600 mb-6">Klik atau ketuk setiap kartu untuk membalik dan melihat artinya.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${flashcardData.map(c => `
+                            <div class="bg-white border border-emerald-200 rounded-2xl p-4 min-h-48 flex flex-col gap-3 shadow-sm">
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-1 rounded-full self-start">${c.cat}</span>
+                                <div class="text-center">
+                                    <div class="font-arab text-3xl text-emerald-900 mb-2">${c.arab}</div>
+                                    <div class="font-bold text-sm text-emerald-800">${c.latin}</div>
+                                </div>
+                                <div class="border-t border-slate-200 pt-2 text-sm text-slate-700">${c.arti}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                return;
+            }
+            if (currentChapterId === 'kuis') {
+                renderQuiz(area);
+                return;
+            }
+            if (currentChapterId === 'piagam') {
+                area.innerHTML = `
+                    <h2 class="text-2xl font-extrabold text-emerald-950 mb-4"><i class="fa-solid fa-award text-amber-500 mr-2"></i>Generator Piagam Digital</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <input id="input-nama" type="text" placeholder="Ketik Nama Siswa..." oninput="updatePiagam()" class="p-3 rounded-xl border border-slate-300 text-sm">
+                        <input id="input-kelas" type="text" placeholder="Ketik Kelas (misal: 5 SD)..." oninput="updatePiagam()" class="p-3 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="bg-amber-50 border-8 border-emerald-900 rounded-2xl p-6 text-center shadow-lg">
+                        <div class="font-arab text-2xl text-emerald-800 mb-1">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                        <h3 class="text-2xl font-extrabold text-emerald-950 mb-1">PIAGAM PENCAPAIAN BELAJAR</h3>
+                        <p class="text-xs text-slate-600 mb-4">${bookInfo.publisher} • ${bookInfo.location}</p>
+                        <p class="text-sm text-slate-700">Diberikan kepada ananda:</p>
+                        <div id="piagam-nama" class="text-2xl font-extrabold text-emerald-800 my-2 border-b-2 border-amber-500 inline-block px-6">Nama Siswa</div>
+                        <div id="piagam-kelas" class="text-sm font-semibold text-slate-600 mb-4">Kelas: 4–6 SD</div>
+                        <p class="text-sm text-slate-700">Telah menyelesaikan <strong>${bookInfo.shortTitle}</strong> dengan penuh semangat.</p>
+                    </div>
+                `;
+                return;
+            }
+            const bab = babData.find(b => b.id === currentChapterId);
+            if (!bab) return;
+            area.innerHTML = `
+                <div class="mb-4">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">${bab.bagian}</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">Bab ${bab.num}: ${bab.title}</h2>
+                </div>
+                <p class="text-slate-700 leading-relaxed mb-4">${bab.ringkas}</p>
+                ${bab.poin ? `<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 mb-4">${bab.poin.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+                ${bab.tabel ? `
+                    <div class="overflow-x-auto mb-5">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden">
+                            <thead class="bg-emerald-900 text-amber-300">
+                                <tr>${bab.tabel.head.map(h => `<th class="p-2.5 text-left border border-emerald-800">${h}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                                ${bab.tabel.rows.map((r, i) => `<tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">${r.map(c => `<td class="p-2.5 border border-slate-200">${c}</td>`).join('')}</tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                ` : ''}
+                <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 mb-5">
+                    <div class="font-arab text-2xl sm:text-3xl text-emerald-950 mb-2">${bab.arab}</div>
+                    <div class="text-sm font-semibold italic text-amber-900 mb-1">${bab.latin}</div>
+                    <div class="text-xs sm:text-sm text-slate-700">${bab.arti}</div>
+                </div>
+                ${bab.bacaanList ? `
+                    <div class="space-y-3 mb-5">
+                        <h3 class="text-lg font-extrabold text-emerald-900 flex items-center gap-2"><i class="fa-solid fa-mosque text-amber-500"></i> Rincian Bacaan Lengkap</h3>
+                        ${bab.bacaanList.map(item => `
+                            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                                <div class="text-xs sm:text-sm font-bold text-emerald-900 mb-2">${item.label}</div>
+                                <div class="font-arab text-xl sm:text-2xl text-slate-900 mb-2 leading-loose">${item.arab}</div>
+                                <div class="text-xs sm:text-sm font-medium italic text-emerald-800 mb-1 whitespace-pre-line">${item.latin}</div>
+                                <div class="text-xs text-slate-600"><strong>Artinya:</strong> ${item.arti}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+                <div class="bg-emerald-900 text-white rounded-2xl p-4 text-sm">
+                    <strong class="text-amber-300"><i class="fa-solid fa-lightbulb mr-1"></i> Catatan Praktik:</strong> ${bab.praktik}
+                </div>
+            `;
+        }
+
+        function updatePiagam() {
+            const n = document.getElementById('input-nama').value || 'Nama Siswa';
+            const k = document.getElementById('input-kelas').value || '4-6 SD';
+            document.getElementById('piagam-nama').textContent = n;
+            document.getElementById('piagam-kelas').textContent = 'Kelas: ' + k;
+        }
+
+        function renderQuiz(area) {
+            let score = 0;
+            if (quizSubmitted) {
+                quizQuestions.forEach((q, i) => { if (userAnswers[i] === q.ans) score++; });
+            }
+            area.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-2xl font-extrabold text-emerald-950"><i class="fa-solid fa-circle-question text-amber-500 mr-2"></i>Kuis Interaktif (20 Soal)</h2>
+                    ${quizSubmitted ? `<span class="px-4 py-1.5 rounded-full bg-emerald-700 text-white font-bold text-sm">Skor: ${score * 5} / 100</span>` : ''}
+                </div>
+                <div class="space-y-4">
+                    ${quizQuestions.map((q, idx) => `
+                        <div class="p-4 rounded-2xl border ${quizSubmitted ? (userAnswers[idx] === q.ans ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300') : 'bg-slate-50 border-slate-200'}">
+                            <p class="font-bold text-sm text-slate-900 mb-2">${idx + 1}. ${q.q}</p>
+                            <div class="space-y-1.5">
+                                ${q.opts.map((opt, oi) => `
+                                    <button onclick="selectQuizAns(${idx}, ${oi})" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm border transition-all ${userAnswers[idx] === oi ? 'bg-emerald-700 text-white border-emerald-700 font-semibold' : 'bg-white border-slate-200 hover:bg-emerald-50'}">
+                                        ${String.fromCharCode(65 + oi)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            ${quizSubmitted ? `<p class="text-xs mt-2 text-slate-700"><strong>Pembahasan:</strong> ${q.exp}</p>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button onclick="submitQuiz()" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow">Lihat Nilai</button>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">Ulangi</button>
+                </div>
+            `;
+        }
+
+        function selectQuizAns(qi, oi) {
+            if (quizSubmitted) return;
+            userAnswers[qi] = oi;
+            renderQuiz(document.getElementById('digital-content-area'));
+        }
+        function submitQuiz() {
+            quizSubmitted = true;
+            renderQuiz(document.getElementById('digital-content-area'));
+        }
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            quizSubmitted = false;
+            renderQuiz(document.getElementById('digital-content-area'));
+        }
+
+        function renderPrintPages() {
+            const container = document.getElementById('print-pages-container');
+            const coverHTML = `
+                <div class="book-page cover-page flex items-center justify-center p-12 text-center">
+                    <div class="cover-border"></div>
+                    <div class="cover-border-inner"></div>
+                    <div class="relative z-10 max-w-2xl">
+                        <div class="font-arab text-4xl text-amber-300 mb-3">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                        <span class="inline-block px-4 py-1 rounded-full bg-amber-400 text-emerald-950 font-bold text-xs tracking-wider uppercase mb-4">Seri Pendidikan Diniyah • SD Kelas 4–6</span>
+                        <h1 class="text-5xl font-extrabold text-white tracking-tight mb-3">BUKU FIQIH DASAR</h1>
+                        <h2 class="text-xl font-semibold text-amber-200 mb-6">Panduan Ibadah Praktis Menurut Mazhab Imam Asy-Syafi'i</h2>
+                        <p class="text-sm text-emerald-100 mb-8">Thaharah • Wudhu (Bidayatul Hidayah Imam Al-Ghazali) • Shalat Lengkap (Takbiratul Ihram s.d. Salam) • Evaluasi Akhir</p>
+                        <div class="border-t border-amber-300/60 pt-4 text-sm text-amber-100 font-semibold">
+                            ${bookInfo.publisher}<br>
+                            <span class="text-xs font-normal text-emerald-100">${bookInfo.location} • ${bookInfo.year}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const flowHTML = `
+                <div class="print-flow-sheet">
+                    <div class="print-section-banner">DAFTAR ISI & PENGANTAR SINGKAT</div>
+                    <div class="print-bab-box">
+                        <p>Buku ini disusun untuk siswa SD Kelas 4–6 sebagai panduan praktis ibadah sesuai Mazhab Imam Asy-Syafi'i. Bagian wudhu dilengkapi doa-doa per anggota wudhu dari kitab <em>Bidayatul Hidayah</em> karya Imam Al-Ghazali, serta bagian shalat dilengkapi seluruh bacaan dari Takbiratul Ihram sampai Salam.</p>
+                    </div>
+                    ${babData.map(bab => `
+                        <div class="print-bab-box">
+                            <div class="print-bab-title"><span>Bab ${bab.num}: ${bab.title}</span><span style="font-size:7pt;color:#059669;">${bab.bagian}</span></div>
+                            <p>${bab.ringkas}</p>
+                            ${bab.poin ? `<ul>${bab.poin.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+                            ${bab.tabel ? `
+                                <table class="print-mini-table">
+                                    <thead><tr>${bab.tabel.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                                    <tbody>${bab.tabel.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                                </table>
+                            ` : ''}
+                            <div class="print-dalil">
+                                <div class="font-arab" style="font-size:11.5pt;color:#064e3b;">${bab.arab}</div>
+                                <div style="font-size:7.6pt;font-style:italic;color:#92400e;">${bab.latin}</div>
+                                <div style="font-size:7.6pt;color:#334155;">${bab.arti}</div>
+                            </div>
+                            ${bab.bacaanList ? bab.bacaanList.map(b => `
+                                <div class="print-dalil" style="background:#f0fdf4;border-left-color:#059669;">
+                                    <div style="font-size:7.6pt;font-weight:700;color:#064e3b;">${b.label}</div>
+                                    <div class="font-arab" style="font-size:10.5pt;color:#0f172a;line-height:1.75;">${b.arab}</div>
+                                    <div style="font-size:7.2pt;font-style:italic;color:#065f46;white-space:pre-line;">${b.latin}</div>
+                                    <div style="font-size:7.2pt;color:#334155;">${b.arti}</div>
+                                </div>
+                            `).join('') : ''}
+                            <p style="font-size:8pt;color:#065f46;"><strong>Catatan Praktik:</strong> ${bab.praktik}</p>
+                        </div>
+                    `).join('')}
+                    <div class="print-section-banner">EVALUASI AKHIR (20 SOAL PILIHAN GANDA)</div>
+                    ${quizQuestions.map((q, i) => `
+                        <div class="print-soal-item">
+                            <strong>${i + 1}.</strong> ${q.q}<br>
+                            ${q.opts.map((o, oi) => `<span><strong>${String.fromCharCode(65 + oi)}.</strong> ${o}</span>`).join(' &nbsp;|&nbsp; ')}
+                        </div>
+                    `).join('')}
+                    <div class="print-kunci-box">
+                        <strong>Kunci Jawaban:</strong> ${quizQuestions.map((q, i) => `${i + 1}.${String.fromCharCode(65 + q.ans)}`).join(' &nbsp; ')}
+                    </div>
+                    <div class="print-flow-footer-preview">
+                        <span>${bookInfo.shortTitle} | ${bookInfo.publisher}</span>
+                        <span>Format A4 Landscape - 2 Kolom Padat</span>
+                    </div>
+                </div>
+            `;
+
+            const piagamHTML = `
+                <div class="book-page piagam-page">
+                    <div class="piagam-inner">
+                        <div>
+                            <div class="font-arab text-3xl text-emerald-800">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                            <h2 class="text-4xl font-extrabold text-emerald-950 mt-2">PIAGAM PENCAPAIAN BELAJAR</h2>
+                            <p class="text-sm text-amber-700 font-semibold mt-1">${bookInfo.publisher} &bull; ${bookInfo.location}</p>
+                        </div>
+                        <div>
+                            <p class="text-base text-slate-700 mb-3">Dengan bangga diberikan kepada ananda:</p>
+                            <div class="text-3xl font-extrabold text-emerald-900 border-b-2 border-amber-500 inline-block px-12 pb-1 mb-2">................................................</div>
+                            <p class="text-sm text-slate-600 mb-4">Kelas: ................................</p>
+                            <p class="text-base text-slate-700">Telah menyelesaikan <strong>${bookInfo.shortTitle}</strong> dengan baik.</p>
+                        </div>
+                        <div class="flex justify-around text-sm text-slate-700 pb-4">
+                            <div>Mengetahui,<br>Kepala Madrasah<div class="h-14"></div>( ________________________ )</div>
+                            <div>Talang Pangeran, ${bookInfo.year}<br>Guru Pembimbing<div class="h-14"></div>( ________________________ )</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = coverHTML + flowHTML + piagamHTML;
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            selectDigitalChapter('bab5');
+        };
+    </script>
+</body>
+</html>
